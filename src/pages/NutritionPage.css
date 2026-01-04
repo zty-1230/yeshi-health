@@ -1,0 +1,604 @@
+/* src/pages/NutritionPage.css */
+.nutrition-page {
+  padding: 20px;
+  background: linear-gradient(135deg, #f5fff5 0%, #e0f7fa 100%);
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 顶部导航 */
+.nutrition-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  padding-top: 10px;
+}
+
+.back-btn {
+  width: 44px;
+  height: 44px;
+  background: white;
+  border: 1px solid #e0f7fa;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #00796B;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 121, 107, 0.1);
+}
+
+.back-btn:hover {
+  background: #e0f7fa;
+  transform: translateX(-2px);
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #00796B;
+  margin: 0;
+  text-align: center;
+  flex: 1;
+}
+
+.date-selector {
+  background: white;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #00796B;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid #B2DFDB;
+}
+
+.nutrition-content {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* 今日概览卡片 */
+.overview-card {
+  background: white;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 10px 35px rgba(0, 121, 107, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.overview-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #00796B 0%, #0097A7 100%);
+}
+
+.overview-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #00796B;
+  margin: 0 0 25px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.overview-icon {
+  font-size: 24px;
+  width: 48px;
+  height: 48px;
+  background: #E0F7FA;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.nutrient-card {
+  background: #F9FFF9;
+  border: 2px solid #E0F7FA;
+  border-radius: 18px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.nutrient-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 121, 107, 0.15);
+  border-color: #80CBC4;
+  background: white;
+}
+
+.nutrient-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.nutrient-icon {
+  font-size: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nutrient-card:nth-child(1) .nutrient-icon {
+  background: #FFE0B2;
+  color: #FF9800;
+}
+
+.nutrient-card:nth-child(2) .nutrient-icon {
+  background: #C8E6C9;
+  color: #4CAF50;
+}
+
+.nutrient-card:nth-child(3) .nutrient-icon {
+  background: #FFF9C4;
+  color: #FFB300;
+}
+
+.nutrient-card:nth-child(4) .nutrient-icon {
+  background: #E1BEE7;
+  color: #7B1FA2;
+}
+
+.nutrient-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+  flex: 1;
+}
+
+.nutrient-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: #00796B;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.progress-bar {
+  height: 12px;
+  background: #E0F7FA;
+  border-radius: 6px;
+  margin: 15px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 6px;
+  position: relative;
+  transition: width 1s ease-in-out;
+}
+
+.nutrient-card:nth-child(1) .progress-fill {
+  background: linear-gradient(90deg, #FF9800 0%, #FFB74D 100%);
+}
+
+.nutrient-card:nth-child(2) .progress-fill {
+  background: linear-gradient(90deg, #4CAF50 0%, #81C784 100%);
+}
+
+.nutrient-card:nth-child(3) .progress-fill {
+  background: linear-gradient(90deg, #FFB300 0%, #FFCA28 100%);
+}
+
+.nutrient-card:nth-child(4) .progress-fill {
+  background: linear-gradient(90deg, #7B1FA2 0%, #BA68C8 100%);
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.3), 
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.nutrient-percent {
+  font-size: 24px;
+  font-weight: 900;
+  color: #00796B;
+  text-align: center;
+  display: block;
+}
+
+/* 饮水进度卡片 */
+.water-card {
+  background: white;
+  border-radius: 24px;
+  padding: 25px;
+  box-shadow: 0 10px 35px rgba(33, 150, 243, 0.12);
+  border: 2px solid #E3F2FD;
+}
+
+.water-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1976D2;
+  margin: 0 0 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.water-icon {
+  font-size: 22px;
+  width: 44px;
+  height: 44px;
+  background: #E3F2FD;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.water-progress {
+  margin-bottom: 20px;
+}
+
+.water-bar {
+  height: 16px;
+  background: #E3F2FD;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.water-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2196F3 0%, #64B5F6 100%);
+  border-radius: 8px;
+  position: relative;
+  transition: width 1s ease-in-out;
+}
+
+.water-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.4), 
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+.water-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.water-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1976D2;
+}
+
+.water-percent {
+  font-size: 22px;
+  font-weight: 900;
+  color: #1976D2;
+  background: #E3F2FD;
+  padding: 8px 16px;
+  border-radius: 12px;
+}
+
+.water-tips {
+  background: #F1F8FF;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  font-size: 15px;
+  color: #1565C0;
+  font-weight: 500;
+  border-left: 4px solid #2196F3;
+}
+
+/* 今日餐次卡片 */
+.meals-card {
+  background: white;
+  border-radius: 24px;
+  padding: 25px;
+  box-shadow: 0 10px 35px rgba(255, 152, 0, 0.12);
+  border: 2px solid #FFF3E0;
+}
+
+.meals-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #EF6C00;
+  margin: 0 0 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.meals-icon {
+  font-size: 22px;
+  width: 44px;
+  height: 44px;
+  background: #FFF3E0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.meals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.meal-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: #FFF9F0;
+  border-radius: 16px;
+  border: 2px solid #FFE0B2;
+  transition: all 0.3s ease;
+}
+
+.meal-item:hover {
+  transform: translateX(5px);
+  border-color: #FFB74D;
+  background: white;
+}
+
+.meal-time {
+  width: 80px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #EF6C00;
+  background: #FFF3E0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.meal-info {
+  flex: 1;
+}
+
+.meal-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.meal-nutrition {
+  display: flex;
+  gap: 15px;
+}
+
+.meal-calories, .meal-protein {
+  font-size: 14px;
+  color: #666;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.meal-calories {
+  background: #FFECB3;
+  color: #E65100;
+}
+
+.meal-protein {
+  background: #C8E6C9;
+  color: #2E7D32;
+}
+
+.record-meal-btn {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.record-meal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+}
+
+.recorded-badge {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* 健康建议卡片 */
+.suggestions-card {
+  background: white;
+  border-radius: 24px;
+  padding: 25px;
+  box-shadow: 0 10px 35px rgba(255, 193, 7, 0.12);
+  border: 2px solid #FFF9C4;
+}
+
+.suggestions-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #FF8F00;
+  margin: 0 0 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.suggestions-icon {
+  font-size: 22px;
+  width: 44px;
+  height: 44px;
+  background: #FFF9C4;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  background: #FFFDE7;
+  border-radius: 16px;
+  border-left: 4px solid #FFD54F;
+  transition: all 0.3s ease;
+}
+
+.suggestion-item:hover {
+  transform: translateX(5px);
+  background: white;
+  box-shadow: 0 4px 15px rgba(255, 193, 7, 0.15);
+}
+
+.suggestion-icon {
+  font-size: 22px;
+  width: 44px;
+  height: 44px;
+  background: #FFF3E0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.suggestion-text {
+  font-size: 15px;
+  color: #5D4037;
+  font-weight: 500;
+  flex: 1;
+  line-height: 1.5;
+}
+
+.view-details-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, #FFB300 0%, #FF8F00 100%);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.view-details-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 179, 0, 0.3);
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+  .nutrition-page {
+    padding: 16px;
+  }
+  
+  .overview-card,
+  .water-card,
+  .meals-card,
+  .suggestions-card {
+    padding: 20px;
+  }
+  
+  .overview-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .meal-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .meal-time {
+    width: auto;
+    align-self: flex-start;
+  }
+  
+  .meal-nutrition {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .record-meal-btn {
+    align-self: stretch;
+    text-align: center;
+  }
+}
